@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahak khan | Premium Access</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-yellow: #f1c40f;
+            --primary-red: #e74c3c;
+            --primary-green: #2ecc71;
+            --dark-bg: #0c0c0c;
+            --card-bg: #161616;
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--dark-bg); color: var(--text-main); overflow-x: hidden; }
+
+        /* --- PAGE 1: LANDING PAGE --- */
+        #landing-page { display: block; padding-bottom: 140px; }
+
+        /* Header removed as requested */
+
+        .hero-container { position: relative; width: 100%; height: 480px; overflow: hidden; }
+        .hero-img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .online-badge { position: absolute; top: 20px; left: 20px; background: rgba(0,0,0,0.6); border: 1px solid var(--primary-green); color: var(--primary-green); padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: bold; display: flex; align-items: center; gap: 5px; backdrop-filter: blur(5px); }
+        .online-dot { width: 8px; height: 8px; background: var(--primary-green); border-radius: 50%; box-shadow: 0 0 8px var(--primary-green); }
+
+        .chat-btn { position: absolute; bottom: 20px; right: 20px; background: var(--primary-green); color: white; padding: 12px 20px; border-radius: 30px; font-weight: 600; font-size: 0.8rem; text-decoration: none; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4); }
+
+        .profile-header { padding: 25px 20px; display: flex; justify-content: space-between; align-items: flex-start; }
+        .name-section h1 { font-size: 1.8rem; }
+        .verified-icon { color: #3498db; margin-left: 5px; }
+        .meta-info { color: var(--primary-green); font-size: 0.85rem; margin-top: 5px; font-weight: 600; }
+        .joined-stats { text-align: right; color: var(--text-dim); font-size: 0.8rem; }
+        .joined-stats strong { color: white; display: block; font-size: 1.1rem; }
+
+        .offer-card { margin: 0 20px 25px; background: linear-gradient(135deg, #2c0b0e 0%, #161616 100%); border: 1px solid #4a1318; border-radius: 15px; padding: 20px; display: flex; align-items: center; justify-content: space-between; }
+        .timer-icon { font-size: 2rem; color: var(--primary-red); }
+        .countdown-display { display: flex; gap: 12px; text-align: center; }
+        .time-box div:first-child { font-size: 1.3rem; font-weight: bold; color: var(--primary-red); }
+        .time-box div:last-child { font-size: 0.6rem; text-transform: uppercase; color: var(--text-dim); }
+
+        /* PREVIEWS SECTION */
+        .preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 0 20px; }
+        .preview-card { position: relative; aspect-ratio: 3/4; border-radius: 15px; overflow: hidden; background: #000; border: 1px solid #333; cursor: pointer; }
+        
+        /* Clear Media (No blur, no lock) */
+        .preview-card img, .preview-card video { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            filter: none; 
+        }
+        
+        .hd-badge { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.6); padding: 2px 6px; border-radius: 4px; font-size: 0.6rem; font-weight: bold; color: #fff; z-index: 2; }
+
+        .floating-cta { position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 500px; z-index: 1000; }
+        .main-btn { background: #1a1a1a; border: 1px solid #333; border-radius: 50px; padding: 12px 25px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+        .current-price { color: #fff; font-weight: bold; font-size: 1.3rem; }
+        .discount-pill { background: var(--primary-red); font-size: 0.7rem; padding: 3px 8px; border-radius: 5px; margin-left: 10px; font-weight: bold; }
+        .cta-arrow { background: var(--primary-yellow); color: #000; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+
+        /* --- PAGE 2: PAYMENT PAGE --- */
+        #payment-page { display: none; background-color: #121421; min-height: 100vh; padding: 20px; padding-top: 40px; }
+        .payment-card { background: white; border-radius: 25px; padding: 30px 20px; color: #333; max-width: 450px; margin: 0 auto; box-shadow: 0 15px 40px rgba(0,0,0,0.4); }
+        .alert-box { background: #e8f5e9; border-radius: 15px; padding: 15px; display: flex; align-items: center; gap: 15px; margin-bottom: 25px; font-size: 0.85rem; border: 1px solid #c8e6c9; }
+        .qr-container { width: 220px; height: 220px; margin: 0 auto 25px; padding: 10px; border: 1px solid #eee; border-radius: 10px; }
+        .qr-container img { width: 100%; height: 100%; object-fit: contain; }
+        .payment-timer { text-align: center; color: var(--primary-red); font-size: 1.8rem; font-weight: 800; margin: 20px 0; }
+        .telegram-box { background: #e3f2fd; border-radius: 15px; padding: 18px; display: flex; align-items: center; gap: 15px; border: 1px solid #bbdefb; margin-bottom: 20px; }
+
+        @media (min-width: 768px) {
+            #landing-page, #payment-page { max-width: 500px; margin: 0 auto; border-left: 1px solid #333; border-right: 1px solid #333; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PAGE 1: LANDING PAGE -->
+    <div id="landing-page">
+        <!-- TOP NAV REMOVED AS REQUESTED -->
+        
+        <header class="hero-container">
+            <div class="online-badge"><span class="online-dot"></span> ONLINE</div>
+            <!-- HERO PHOTO -->
+            <img src="candy890134-20251230-0001.jpg" class="hero-img" alt="Mahak Khan">
+            <a href="#" class="chat-btn" onclick="openPayment()"><i class="fa-solid fa-video"></i> PRIVATE CHAT & VIDEO CALL</a>
+        </header>
+
+        <section class="profile-header">
+            <div class="name-section">
+                <h1>Mahak khan <i class="fa-solid fa-circle-check verified-icon"></i></h1>
+                <div class="meta-info"><i class="fa-regular fa-image"></i> 200+ Photos/Videos Inside</div>
+            </div>
+            <div class="joined-stats"><strong>5,842+ JOINED</strong> Private Group</div>
+        </section>
+
+        <div class="offer-card">
+            <div class="timer-icon"><i class="fa-solid fa-stopwatch-20"></i></div>
+            <div>
+                <p style="color:var(--primary-red); font-size: 0.75rem; font-weight: bold;">SPECIAL PRICE ENDS IN</p>
+                <p>Save 83% <span style="text-decoration: line-through; color:var(--text-dim);">₹899</span></p>
+            </div>
+            <div class="countdown-display">
+                <div class="time-box"><div id="l-hrs">01</div><div>Hrs</div></div>
+                <div class="time-box"><div id="l-min">05</div><div>Min</div></div>
+                <div class="time-box"><div id="l-sec">20</div><div>Sec</div></div>
+            </div>
+        </div>
+
+        <h3 style="padding: 0 20px 15px; font-size: 1.1rem; color: var(--primary-yellow); letter-spacing: 1px;">PREVIEWS</h3>
+        
+        <div class="preview-grid">
+            <!-- PHOTO PREVIEW (CLEAR) -->
+            <div class="preview-card" onclick="openPayment()">
+                <span class="hd-badge">HD</span>
+                <img src="candy890134-20251230-0002.jpg" alt="Preview Photo">
+            </div>
+            
+            <!-- VIDEO PREVIEW (CLEAR) -->
+            <div class="preview-card">
+                <span class="hd-badge">HD</span>
+                <video id="previewVideo" muted loop playsinline>
+                    <source src="candy890134-20251230-0001.mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+
+        <div class="floating-cta">
+            <div class="main-btn" onclick="openPayment()">
+                <div>
+                    <h4 style="font-size: 0.85rem; color: #fff;">JOIN PRIVATE TELEGRAM GROUP</h4>
+                    <div style="margin-top: 3px;">
+                        <span style="text-decoration: line-through; font-size: 0.85rem; color: #777;">₹899</span>
+                        <span class="current-price">₹199</span>
+                        <span class="discount-pill">83% OFF</span>
+                    </div>
+                </div>
+                <div class="cta-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+            </div>
+            <p style="text-align: center; font-size: 0.65rem; color: #555; margin-top: 12px;">
+                <i class="fa-solid fa-shield-halved"></i> Payments processed via manager Shriya <i class="fa-solid fa-circle-check" style="color:#3498db"></i>
+            </p>
+        </div>
+    </div>
+
+    <!-- PAGE 2: PAYMENT PAGE -->
+    <div id="payment-page">
+        <div class="payment-card">
+            <div class="alert-box">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+                <p>Please do not close this page after successful payment ... Wait until your payment is <span>confirmed.</span></p>
+            </div>
+
+            <h2 style="text-align:center; font-weight:700; margin-bottom:20px;">Scan to Pay</h2>
+
+            <div class="qr-container">
+                <img src="InShot_20251230_004915326.jpg" alt="Payment QR">
+            </div>
+
+            <div style="border-top: 1px dashed #ddd; padding-top:15px;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                    <span style="color:#777">Order ID:</span>
+                    <span style="font-family:monospace">525881392</span>
+                </div>
+                <div style="display:flex; justify-content:space-between;">
+                    <span style="color:#777">Amount:</span>
+                    <span style="font-weight:800; font-size:1.1rem;">₹ 199.00</span>
+                </div>
+            </div>
+
+            <div class="payment-timer" id="p-timer">05:00</div>
+
+            <div class="telegram-box">
+                <div style="width:45px; height:45px; background:#2196f3; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-size:1.4rem;"><i class="fa-brands fa-telegram"></i></div>
+                <div style="font-size:0.85rem; color:#1565c0; line-height:1.4;">After payment, a Telegram Join button will appear — click it to enter my <b style="color:#d81b60">Private Group</b></div>
+            </div>
+
+            <div style="text-align:center">
+                <p style="font-size:0.7rem; color:var(--primary-red); font-weight:700; margin-bottom:10px;">SCAN & PAY WITH ANY UPI APP</p>
+                <div style="display:flex; justify-content:center; gap:10px; opacity:0.6;">
+                    <i class="fa-brands fa-google-pay" style="font-size:1.5rem"></i>
+                    <i class="fa-solid fa-wallet" style="font-size:1.2rem"></i>
+                    <i class="fa-brands fa-cc-visa" style="font-size:1.5rem"></i>
+                </div>
+            </div>
+        </div>
+        <p style="text-align:center; color:#666; font-size:0.8rem; margin-top:20px;" onclick="location.reload()">← Go Back</p>
+    </div>
+
+    <script>
+        // Video click to play/pause logic
+        const video = document.getElementById('previewVideo');
+        video.parentElement.addEventListener('click', function() {
+            if (video.paused) {
+                video.play();
+            } else {
+                video.pause();
+            }
+        });
+
+        function openPayment() {
+            document.getElementById('landing-page').style.display = 'none';
+            document.getElementById('payment-page').style.display = 'block';
+            window.scrollTo(0, 0);
+            startPaymentTimer(300);
+        }
+
+        function startLandingTimer(duration) {
+            let timer = duration;
+            setInterval(() => {
+                let h = Math.floor(timer / 3600);
+                let m = Math.floor((timer % 3600) / 60);
+                let s = Math.floor(timer % 60);
+                document.getElementById('l-hrs').innerText = h < 10 ? "0"+h : h;
+                document.getElementById('l-min').innerText = m < 10 ? "0"+m : m;
+                document.getElementById('l-sec').innerText = s < 10 ? "0"+s : s;
+                if (--timer < 0) timer = duration;
+            }, 1000);
+        }
+
+        function startPaymentTimer(duration) {
+            let timer = duration;
+            const display = document.getElementById('p-timer');
+            const interval = setInterval(() => {
+                let m = Math.floor(timer / 60);
+                let s = Math.floor(timer % 60);
+                display.innerText = (m < 10 ? "0"+m : m) + ":" + (s < 10 ? "0"+s : s);
+                if (--timer < 0) clearInterval(interval);
+            }, 1000);
+        }
+
+        window.onload = () => {
+            startLandingTimer(3920); 
+        };
+    </script>
+</body>
+</html>
